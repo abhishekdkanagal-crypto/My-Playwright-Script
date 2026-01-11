@@ -1,0 +1,13 @@
+   
+import { test, expect } from '@playwright/test';
+
+test('Assert the Page Title', async ({ page }) => {
+  // Go to the application
+  await page.goto('https://www.google.com/', { waitUntil: 'domcontentloaded', timeout: 120000 });
+
+  // Get the Title and Print
+  console.log(await page.title());
+
+  // Assert the Page Title
+  await expect(page).toHaveTitle('Google');
+});
